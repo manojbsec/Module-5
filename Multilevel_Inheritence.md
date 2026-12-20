@@ -26,7 +26,80 @@ To write a Python program that uses multilevel inheritance to get and display a 
    - Print all details using class methods.
 
 ## Program
-Add code here
+
+class Parent:
+    
+    def __init__(self, name):
+        
+        self.name = name
+
+    def getName(self):
+        
+        return self.name
+
+
+class Child(Parent):
+    
+    def __init__(self, name, age):
+        
+        super().__init__(name)
+      
+        self.age = age
+
+    def getAge(self):
+       
+        return self.age
+
+
+class Grandchild(Child):
+    
+    def __init__(self, name, age, location):
+        
+        super().__init__(name, age)
+        
+        self.location = location
+
+
+    def getLocation(self):
+    
+        return self.location
+
+
+# Take user input
+name = input("Enter name: ")
+
+age = int(input("Enter age: "))
+
+location = input("Enter location: ")
+
+# Create an instance of Grandchild
+
+person = Grandchild(name, age, location)
+
+# Print all details using class methods
+
+print("\n--- Person Details ---")
+
+print("Name:", person.getName())
+
+print("Age:", person.getAge())
+
+print("Location:", person.getLocation())
 
 ## Sample Output
 
+Enter name: Arjun
+
+Enter age: 21
+
+Enter location: Chennai
+
+--- Person Details ---
+
+Name: Arjun
+
+Age: 21
+
+Location: Chennai
+## Result
+Thus, the Python program demonstrating multilevel inheritance using Parent, Child, and Grandchild classes to collect and display a person's name, age, and location was written and executed successfully.
